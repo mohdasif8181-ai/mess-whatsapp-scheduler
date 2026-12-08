@@ -1,0 +1,231 @@
+@import "@fontsource-variable/figtree/wght.css";
+@import "@fontsource-variable/fraunces/wght.css";
+@import "tailwindcss";
+
+
+@theme inline {
+  --font-sans: "Figtree Variable", "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces Variable", "Fraunces", "Figtree Variable", ui-serif, serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-fg: var(--primary-fg);
+  --color-alarm: var(--alarm);
+  --color-alarm-fg: var(--alarm-fg);
+  --color-border: var(--border);
+}
+
+:root {
+  --bg: #f4efe6;
+  --surface: #fffaf3;
+  --surface-2: #efe4d2;
+  --fg: #1c140c;
+  --muted: #6a5344;
+  --primary: #1e3a8a;
+  --primary-fg: #f4f7ff;
+  --alarm: #b4234a;
+  --alarm-fg: #fff5f7;
+  --border: #e0d0ba;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #140f0c;
+  --surface: #241910;
+  --surface-2: #34261c;
+  --fg: #f6efe6;
+  --muted: #cbb39e;
+  --primary: #9db7ff;
+  --primary-fg: #10182e;
+  --alarm: #ff6b8a;
+  --alarm-fg: #2a0a14;
+  --border: #4a3828;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    padding-top: env(safe-area-inset-top);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  button.press:not(:disabled),
+  a.press {
+    transition: scale 150ms ease-out;
+  }
+
+  button.press:not(:disabled):active,
+  a.press:active {
+    scale: 0.96;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 32%, transparent);
+    color: var(--fg);
+  }
+}
+
+.app-root {
+  position: relative;
+  z-index: 1;
+  min-height: 100dvh;
+}
+
+.scrim {
+  background: color-mix(in oklab, var(--bg) 88%, transparent);
+}
+
+.panel {
+  border: 1px solid var(--border);
+  background: color-mix(in oklab, var(--surface) 92%, transparent);
+  border-radius: 0.875rem;
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--fg) 6%, transparent);
+}
+
+.tint-primary {
+  background: color-mix(in oklab, var(--primary) 14%, transparent);
+}
+
+.tint-alarm {
+  background: color-mix(in oklab, var(--alarm) 14%, transparent);
+}
+
+.safe-pad {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.signal-bar {
+  height: 2px;
+  background-image: linear-gradient(90deg, transparent, var(--primary), transparent);
+  background-repeat: no-repeat;
+  background-size: 38% 100%;
+  animation: scan 3.8s ease-in-out infinite;
+}
+
+.enter {
+  animation: rise 480ms ease-out both;
+}
+
+.enter-2 {
+  animation-delay: 80ms;
+}
+
+.enter-3 {
+  animation-delay: 160ms;
+}
+
+.veil {
+  background: color-mix(in oklab, var(--bg) 78%, transparent);
+}
+
+.alarm-mark {
+  position: relative;
+  width: 4.5rem;
+  height: 4.5rem;
+}
+
+.alarm-core {
+  position: absolute;
+  inset: 0.75rem;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--alarm);
+  color: var(--alarm-fg);
+}
+
+.alarm-rings {
+  position: absolute;
+  inset: 0;
+}
+
+.alarm-rings span {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  border: 1px solid var(--alarm);
+  animation: ring 2.4s ease-out infinite;
+}
+
+.alarm-rings span:nth-child(2) {
+  animation-delay: 0.6s;
+}
+
+.alarm-rings span:nth-child(3) {
+  animation-delay: 1.2s;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes scan {
+  0% {
+    background-position: -40% 0;
+  }
+  100% {
+    background-position: 140% 0;
+  }
+}
+
+@keyframes ring {
+  0% {
+    transform: scale(0.72);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .enter,
+  .enter-2,
+  .enter-3,
+  .signal-bar,
+  .alarm-rings span {
+    animation: none;
+  }
+
+  .alarm-rings span {
+    opacity: 0.4;
+  }
+
+  button:not(:disabled),
+  a.press {
+    transition: none;
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "appId": "in.asif.wascheduler",
+  "appName": "Mess",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_mess",
+      "iconColor": "#1E3A8A"
+    }
+  }
+}

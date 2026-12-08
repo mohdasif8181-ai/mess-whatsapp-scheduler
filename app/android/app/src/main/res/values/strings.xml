@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Mess</string>
+    <string name="title_activity_main">Mess</string>
+    <string name="package_name">in.asif.wascheduler</string>
+    <string name="custom_url_scheme">in.asif.wascheduler</string>
+</resources>

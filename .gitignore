@@ -1,0 +1,25 @@
+# Secrets / signing
+keys/
+*.jks
+*.keystore
+keystore.properties
+local.properties
+.env
+.env.*
+google-services.json
+
+# Dependencies and build output
+node_modules/
+build/
+.gradle/
+.kotlin/
+*.apk
+*.aab
+
+# IDE / OS
+.idea/
+*.iml
+.DS_Store
+
+# Additional (build outputs)
+dist/
